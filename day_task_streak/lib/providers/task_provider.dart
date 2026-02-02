@@ -4,7 +4,7 @@ import '../repositories/task_repository.dart';
 import '../repositories/record_repository.dart';
 
 /// アプリ全体の状態管理
-/// 
+///
 /// 設計意図:
 /// - Providerは「薄く」保ち、ロジックはRepositoryに委譲
 /// - 状態変更時にnotifyListeners()で画面を更新
@@ -43,6 +43,12 @@ class TaskProvider extends ChangeNotifier {
     if (newName.trim().isEmpty) return;
     await _taskRepository.updateTaskName(taskId, newName);
     loadTasks();
+  }
+
+  /// タスクメモ更新
+  Future<void> updateTaskMemo(String taskId, String newMemo) async {
+    await _taskRepository.updateTaskMemo(taskId, newMemo);
+    notifyListeners();
   }
 
   /// タスクをアーカイブ（論理削除）

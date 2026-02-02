@@ -7,7 +7,7 @@ part of 'task.dart';
 // **************************************************************************
 
 /// Hive TypeAdapter for Task
-/// 
+///
 /// 注意: 本来は `flutter pub run build_runner build` で自動生成されますが、
 /// 環境構築前に参照できるよう手動で作成しています。
 class TaskAdapter extends TypeAdapter<Task> {
@@ -25,13 +25,14 @@ class TaskAdapter extends TypeAdapter<Task> {
       name: fields[1] as String,
       createdAt: fields[2] as DateTime,
       isArchived: fields[3] as bool,
+      memo: fields[4] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, Task obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -39,7 +40,9 @@ class TaskAdapter extends TypeAdapter<Task> {
       ..writeByte(2)
       ..write(obj.createdAt)
       ..writeByte(3)
-      ..write(obj.isArchived);
+      ..write(obj.isArchived)
+      ..writeByte(4)
+      ..write(obj.memo);
   }
 
   @override

@@ -3,7 +3,7 @@ import 'package:uuid/uuid.dart';
 import '../models/task.dart';
 
 /// Task CRUD操作を担当するRepository
-/// 
+///
 /// 設計意図:
 /// - 永続化ロジックをProviderから分離
 /// - Hiveへの依存をこの層に閉じ込める
@@ -23,9 +23,7 @@ class TaskRepository {
 
   /// 全タスク取得（アーカイブ除外）
   List<Task> getActiveTasks() {
-    return _box.values
-        .where((task) => !task.isArchived)
-        .toList()
+    return _box.values.where((task) => !task.isArchived).toList()
       ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
   }
 
@@ -61,6 +59,15 @@ class TaskRepository {
     final task = getTaskById(id);
     if (task != null) {
       task.name = newName.trim();
+      await task.save();
+    }
+  }
+
+  /// タスクメモ更新
+  Future<void> updateTaskMemo(String id, String newMemo) async {
+    final task = getTaskById(id);
+    if (task != null) {
+      task.memo = newMemo.trim();
       await task.save();
     }
   }
